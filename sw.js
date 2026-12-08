@@ -11,7 +11,9 @@ self.addEventListener("activate", e => {
 });
 // まずネットから最新を取りに行き、ダメならキャッシュ（作品追加がすぐ反映される）
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  if (u.pathname.indexOf("/jinro3d/") >= 0) return; // ゲーム本体（大きいファイル）はキャッシュしない
   e.respondWith(
     fetch(e.request).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
