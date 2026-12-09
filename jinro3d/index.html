@@ -50,14 +50,14 @@
         autoSyncPersistentDataPath: true,
       };
       var script = document.createElement("script");
-      script.src = buildUrl + "/WebGL.loader.js";
+      script.src = buildUrl + "/WebGL.loader.js?v=4";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.width = (100 * progress) + "%";
         }).then(function () {
           document.querySelector("#loading").style.display = "none";
           canvas.focus();
-        }).catch(function (message) { alert(message); });
+        }).catch(function (message) { document.querySelector("#note").textContent = "読み込みに失敗しました：" + message; console.error(message); });
       };
       document.body.appendChild(script);
     </script>
