@@ -50,7 +50,7 @@
         autoSyncPersistentDataPath: true,
       };
       var script = document.createElement("script");
-      script.src = buildUrl + "/WebGL.loader.js?v=4";
+      script.src = buildUrl + "/WebGL.loader.js?v=5";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.width = (100 * progress) + "%";
