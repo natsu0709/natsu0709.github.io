@@ -20,7 +20,7 @@
   <body>
     <canvas id="unity-canvas" tabindex="-1"></canvas>
     <div id="loading">
-      <h1>JINRO 3D</h1>
+      <h1 style="font-family: serif">JINRO 3D</h1>
       <p>― 洋館に潜む人狼を見つけ出せ ―</p>
       <div id="bar"><div id="fill"></div></div>
       <div id="note">読み込み中…（はじめは少し時間がかかります）</div>
@@ -39,9 +39,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=9",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=9",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=9",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=10",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=10",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=10",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "NATSU",
         productName: "JINRO 3D",
@@ -50,7 +50,7 @@
         autoSyncPersistentDataPath: true,
       };
       var script = document.createElement("script");
-      script.src = buildUrl + "/WebGL.loader.js?v=9";
+      script.src = buildUrl + "/WebGL.loader.js?v=10";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.width = (100 * progress) + "%";
