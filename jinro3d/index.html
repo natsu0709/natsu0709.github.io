@@ -39,9 +39,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=10",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=10",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=10",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=11",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=11",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=11",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "NATSU",
         productName: "JINRO 3D",
@@ -50,7 +50,7 @@
         autoSyncPersistentDataPath: true,
       };
       var script = document.createElement("script");
-      script.src = buildUrl + "/WebGL.loader.js?v=10";
+      script.src = buildUrl + "/WebGL.loader.js?v=11";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.width = (100 * progress) + "%";
