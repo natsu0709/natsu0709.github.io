@@ -39,9 +39,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=12",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=12",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=12",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=13",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=13",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=13",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "NATSU",
         productName: "serial wolf",
@@ -50,7 +50,7 @@
         autoSyncPersistentDataPath: true,
       };
       var script = document.createElement("script");
-      script.src = buildUrl + "/WebGL.loader.js?v=12";
+      script.src = buildUrl + "/WebGL.loader.js?v=13";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.width = (100 * progress) + "%";
