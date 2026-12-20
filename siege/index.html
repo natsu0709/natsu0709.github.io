@@ -67,17 +67,17 @@
 
     async function start() {
       try {
-        var dataUrl = await loadData(["Build/SIEGE.data.part0", "Build/SIEGE.data.part1"]);
+        var dataUrl = await loadData(["Build/SIEGE.data.part0?v=2", "Build/SIEGE.data.part1?v=2"]);
         setProgress(0.8, "ゲームを起動中…");
         await new Promise(function (ok, ng) {
           var s = document.createElement("script");
-          s.src = "Build/SIEGE.loader.js"; s.onload = ok; s.onerror = ng;
+          s.src = "Build/SIEGE.loader.js?v=2"; s.onload = ok; s.onerror = ng;
           document.body.appendChild(s);
         });
         var instance = await createUnityInstance(canvas, {
           dataUrl: dataUrl,
-          frameworkUrl: "Build/SIEGE.framework.js.unityweb",
-          codeUrl: "Build/SIEGE.wasm.unityweb",
+          frameworkUrl: "Build/SIEGE.framework.js.unityweb?v=2",
+          codeUrl: "Build/SIEGE.wasm.unityweb?v=2",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "NATSU.WORKS",
           productName: "SIEGE",
