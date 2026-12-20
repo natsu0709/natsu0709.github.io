@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIEGE — 半グレ vs 守り人</title>
+  <link rel="shortcut icon" href="TemplateData/favicon.ico">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e0f12; overflow: hidden; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; color: #eee; }
+    #unity-canvas { width: 100vw; height: 100vh; display: block; background: #0e0f12; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0e0f12; }
+    #logo { font-size: 72px; font-weight: 800; letter-spacing: 6px; }
+    #logo::after { content: ""; display: block; width: 90px; height: 6px; background: #f2c46d; margin-top: 8px; }
+    #sub { font-size: 15px; opacity: .75; }
+    #bar { width: min(420px, 80vw); height: 10px; background: #2a2c33; border-radius: 5px; overflow: hidden; }
+    #fill { height: 100%; width: 0; background: #f2c46d; transition: width .2s; }
+    #msg { font-size: 14px; opacity: .8; min-height: 1.4em; }
+    #note { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: .55; }
+    #mobile { display: none; padding: 24px; text-align: center; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">
+    <div id="logo">SIEGE</div>
+    <div id="sub">半グレ vs 守り人 ― 最大5vs5のオンライン攻城戦</div>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="msg">準備しています…</div>
+    <div id="mobile">このゲームはパソコン（マウスとキーボード）専用だよ。<br>PCのブラウザで開いてね。</div>
+  </div>
+  <div id="note">初回は約130MBの読み込みがあります（Chrome / Edge 推奨）。画面をクリックすると視点操作が始まるよ。</div>
+  <script>
+    var canvas = document.getElementById("unity-canvas");
+    var fill = document.getElementById("fill"), msg = document.getElementById("msg");
+    function setProgress(p, text) { fill.style.width = Math.round(p * 100) + "%"; if (text) msg.textContent = text; }
+
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      document.getElementById("bar").style.display = "none";
+      msg.style.display = "none";
+      document.getElementById("mobile").style.display = "block";
+    } else {
+      start();
+    }
+
+    // GitHub Pages は100MBより大きいファイルを置けないので、データを2つに分けて置いている。
+    // ここで順番に読み込んでつなげてから Unity に渡す。
+    async function loadData(parts) {
+      var total = 0, got = 0, sizes = [], chunks = [];
+      for (var i = 0; i < parts.length; i++) {
+        var head = await fetch(parts[i], { method: "HEAD" }).catch(function () { return null; });
+        var n = head && head.ok ? parseInt(head.headers.get("Content-Length") || "0", 10) : 0;
+        sizes.push(n); total += n;
+      }
+      for (var j = 0; j < parts.length; j++) {
+        var res = await fetch(parts[j]);
+        if (!res.ok) throw new Error("データの読み込みに失敗しました（" + res.status + "）");
+        var reader = res.body.getReader();
+        while (true) {
+          var r = await reader.read();
+          if (r.done) break;
+          chunks.push(r.value); got += r.value.length;
+          if (total > 0) setProgress(0.8 * got / total, "ダウンロード中… " + Math.round(got / 1048576) + " / " + Math.round(total / 1048576) + " MB");
+        }
+      }
+      return URL.createObjectURL(new Blob(chunks));
+    }
+
+    async function start() {
+      try {
+        var dataUrl = await loadData(["Build/SIEGE.data.part0", "Build/SIEGE.data.part1"]);
+        setProgress(0.8, "ゲームを起動中…");
+        await new Promise(function (ok, ng) {
+          var s = document.createElement("script");
+          s.src = "Build/SIEGE.loader.js"; s.onload = ok; s.onerror = ng;
+          document.body.appendChild(s);
+        });
+        var instance = await createUnityInstance(canvas, {
+          dataUrl: dataUrl,
+          frameworkUrl: "Build/SIEGE.framework.js.unityweb",
+          codeUrl: "Build/SIEGE.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: "NATSU.WORKS",
+          productName: "SIEGE",
+          productVersion: "0.1.0",
+          showBanner: function (m, type) { if (type === "error") msg.textContent = m; }
+        }, function (p) { setProgress(0.8 + 0.2 * p, "ゲームを起動中… " + Math.round(p * 100) + "%"); });
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("note").style.display = "none";
+        canvas.focus();
+      } catch (e) {
+        msg.textContent = "起動できませんでした：" + (e && e.message ? e.message : e);
+      }
+    }
+  </script>
+</body>
+</html>

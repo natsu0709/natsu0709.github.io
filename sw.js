@@ -13,7 +13,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (u.pathname.indexOf("/jinro3d/") >= 0) return; // ゲーム本体（大きいファイル）はキャッシュしない
+  if (u.pathname.indexOf("/jinro3d/") >= 0 || u.pathname.indexOf("/siege/") >= 0) return; // ゲーム本体（大きいファイル）はキャッシュしない
   e.respondWith(
     fetch(e.request).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r;
